@@ -1,0 +1,14 @@
+# Large rendered media & copyrighted source audio/video (DO NOT commit to GitHub)
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.flac
+_official_logos/
+_fonts/
+_temp*
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
