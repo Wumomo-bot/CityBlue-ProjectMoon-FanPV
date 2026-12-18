@@ -1,50 +1,59 @@
 # How City Blue was made
 
-This is a production walkthrough for the Project Moon trilogy fan PV, not a one-command rebuild. The public repository contains selected editing scripts and stills. It does not contain the complete working project, generated video takes, music recording, font files, or standalone game artwork.
+This is a production walkthrough for the Project Moon trilogy fan PV, not a one-command rebuild. The public repository contains a selected climax renderer, production notes, and stills. It does not contain the complete working project, generated video takes, music recording, font files, or standalone game artwork.
 
-## 1. Map the music before drawing the shots
+## Reusable production methods
 
-Start with one continuous master audio track. Mark lyric entries, downbeats, and the act transitions on that track. Use the [timeline and beat map](TIMELINE_AND_BEATS.md) as a cue sheet; its event times are more useful than any assumption based on the track's average tempo. Decide which cues earn a hard cut, a typography hit, or a camera move. Keep the audio continuous while replacing pictures.
+The examples below explain the production decisions first. The suggested exercises use substitute art and are not reconstructions of missing project files.
 
-## 2. Build the scenes and separate the moving parts
+### Act I: Build one cutaway, not a stack of screenshots
 
-- **Act I, Lobotomy Corporation:** The opening company is a custom 2D cutaway, laid out on a 1617 x 906 scene coordinate grid. The wide shot uses seven main department blocks, five secondary rooms, 30 containment cells, 22 corridor spans, and 13 shaft sections. The renderer draws the surrounding structure, cells, corridors, shafts, and rooms in that order. Rooms can light up by row, and the camera moves over the same layout rather than cutting between unrelated backdrops. The close view adds a bridge and landing. Characters, Abnormalities, HUD, and lyric type are separate passes from the architecture. Some room highlights are drawn into the room art; flashes and alarm tint are separate. The rendered scene is not a screenshot of a facility from the game.
-- **Act II, Library of Ruina:** Block out the story beats first, then place scene imagery and text as separate elements. Carry the same master audio and typography rules across the transition. At the cut around 1:38.90, the warm door-light bloom bridges the move into Dante's darker forest scene. The first two acts are not covered by the published Act III assembly script.
-- **Act III, Limbus Company:** Prepare a clean picture take for each character section before adding kinetic type. Review silhouette, camera direction, expression, and continuity before choosing a take. For the diving group, the final group image was iterated as one composition; isolated pose drawings were explorations, not proof that the final shot was assembled from all 13 cutouts. Use the rising camera path and water spray to connect the dive and the moon-bus shot. Match the moon to the title ring on the music hit, not with a soft crossfade.
+**What we did.** We laid out the facility in a single 1617 x 906 Canvas/JavaScript scene. Seven main department blocks, five auxiliary rooms, 30 containment cells, 22 corridor spans, and 13 shaft sections all shared that coordinate system. The wider view and the camera passes reused the same layout; closer views added foreground detail such as the bridge and elevator landing. Architecture, employees, Abnormalities, HUD, alarm effects, and lyric type were separate. This let a room change state or a camera move change without repainting the building.
 
-## 3. Add type and repair motion
+**Try it with your own art.** Draw a three-room building with one connected corridor, and give each tile an ID, a position, and a layer order. Use one camera transform for the whole structure. Keep window glow and the alarm wash on separate layers; animate their opacity rather than replacing the walls. Preview a wide shot that moves into one room. The corridor should still line up when you hide the lighting or move the camera. If it does not, fix the shared layout before adding effects.
 
-Use the two production typefaces (Playfair Display Black Italic and Anton) and keep the placement anchored within each composition. Align whole-word reveals to specific frames. Examples: Don Quixote's three-step accent and the instant cut to the moon used fixed frame cues. The climax renderer applies optical flow during selected motion intervals; hard cuts are kept as cuts. Spot fixes are easier to review when you render them against the same picture take and audio, rather than changing all three at once.
+![Three comparisons: the layer layout, lights on, and lights off](images/cutaway-passes.svg)
 
-The ending uses three separate scene cards, scrolling credits, and a keyed hand-drawn avatar. Keep the card imagery, titles, and avatar separate if you want to swap them without rebuilding the whole outro.
+**Runnable study:** [download the standalone HTML](../examples/cutaway/camera-study.html?raw=1) and open it locally. The slider lets you inspect all three seconds; the light and guide toggles do not move the camera. This diagram and the interactive example use original geometric stand-ins, not the original facility graphics.
 
-## 4. Use the scripts in the right order
+### Act II: Make the doorway do the transition
 
-| Script | Inputs you provide | Output and role |
-| --- | --- | --- |
-| [Don Quixote subtitles](../scripts/02_subtitles/render_don_subtitles_v5_truthlocked.py) | Clean character shot, fonts, and timing references | Frame-timed subtitle composite for one Act III segment. |
-| [Meursault subtitles](../scripts/02_subtitles/render_meursault_v9_exact_lyrics.py) | Clean character shot and fonts | Subtitle composite for one Act III segment. |
-| [Act III assembly](../scripts/01_act3_assembly/render_limbus_act3_assembly.py) | The selected segment renders and a continuous audio reference | Aligns ten prepared character segments starting at 98.90 seconds. It does not render the opening, climax, or credits. |
-| [Dive to moon](../scripts/03_climax_dive_to_moon/render_dive_to_cityblue_v16_finalsynced.py) | Selected motion takes, title artwork, fonts, and the audio reference | Retimed dive, moon match cut, and beat-synced climax. |
+**What we did.** We treated the Library sequence as a set of layered compositions: background, figures, props such as books and invitations, and type. In the mirror section, the reflection, cracks, and shards could appear at different times. At about 1:38.90, the warm light from the opening door fills the transition and gives way to Dante already moving through the darker forest. The music stays continuous. The prologue prompt deliberately does not generate a door or a fade.
 
-Install dependencies from [requirements.txt](../requirements.txt). These are production snapshots with machine-specific paths; point the input, font, and output settings to files on your own machine before running them. Run the subtitle scripts for the segments you want to replace before assembly. The two subtitle scripts are examples, not renderers for every segment. Verify your input dimensions and frame rate against the script's settings; the later 1080p60 distribution export is not the native render size of every stage.
+**Try it with your own art.** Render the outgoing doorway, the light spilling through it, and the incoming shot as separate elements. Establish the door shape first, then let the glow obscure enough of the old scene to hide the cut. Start the next clip with the motion already underway. Watch at normal speed and pause on the first incoming frame: you should see motion in a new place, not two shots blending together.
 
-## 5. Assemble and check the delivery copy
+### Act III: Assign one job to each reference
 
-Review the joined picture against the continuous master audio. Revisit the cut at 1:38.90, the first frame of each hard cut, and the underwater-to-moon-to-title transition at normal speed and frame by frame. Check for stray caption frames, image ghosts across cuts, and new audio offsets after export. The 1080p60 distribution copy was assembled from the first two acts and the final Act III plus credits. The X version was split at the same 1:38.90 door transition, with Part 2 posted as a reply.
+**What we did.** The forest pack separates Dante's rear and side design, the look of the forest, character sprites, and the bus design. The roadblock and rescue take a clear frame from the previous setup to establish the camera side and positions. Short generation requests leave room to trim the best motion into the actual music window. The [prompt appendix](#appendix-act-iii-generation-prompts-and-reference-assets) distinguishes planned inputs from the edit where the evidence allows.
 
-## What is reusable today
+**Try it with your own art.** Make a reference list per shot: character silhouette, environment, continuity frame, prop if needed. Label what each reference controls and what it must not control. Before sending the next shot, choose a sharp frame before an occlusion, not the frame where the object fills the screen. Review the two takes side by side: direction of travel, shoulder side, character scale, and lighting should still agree. Pick the clean picture take before adding type.
 
-The timeline, selected renderer code, typography decisions, and cueing approach are documented. The exact opening rebuild also needs the separate architectural modules, their anchors, layer order, and a clean assembled reference. Those are not included here yet. Reuse only inputs you have permission to use; the code license does not grant rights to third-party footage, game art, logos, music, or fonts.
+### Finale: Cut on motion, then match the moon
+
+**What we did.** We developed individual fall poses as studies, then iterated the underwater group as one composition. The dive and breach were designed around the same upward camera direction, with water and foam masking the join. The moon-to-title edit uses a different continuity device: line up the moon's rim with the title ring, then make a hard cut on the cue.
+
+**Try it with your own art.** Put the last moving underwater frame and the first post-breach frame next to each other. Match the direction and apparent speed first; do not rely on a dissolve to conceal a reversal. For the next transition, draw a guide circle over the outgoing moon, and position and scale the incoming ring to it. Toggle between the two still frames before rendering. On the cut the rim should stay put while the material and color change.
+
+## Timing and review
+
+Start with a continuous music reference and mark the beats, vocal entries, and act changes before rendering. The [timeline and beat map](TIMELINE_AND_BEATS.md) records the actual cues. Keep the same music while replacing one picture interval at a time, so a local repair cannot move the next cut. Add title and type as separate passes. The ending follows the same approach: three scene cards, scrolling credits, and a keyed hand-drawn avatar can be adjusted separately.
+
+## Technical reference
+
+The [dive-to-moon renderer](../scripts/03_climax_dive_to_moon/render_dive_to_cityblue_v16_finalsynced.py) is the production snapshot for this specific transition. It needs the selected motion takes, title artwork, fonts, and an audio reference. Those inputs are not bundled. Install [the Python dependencies](../requirements.txt), configure paths, and supply inputs you have permission to use. The standalone cutaway study does not use this renderer.
+
+The renderer uses optical flow only where extra frames are useful within continuous movement. Preserve the hard cut from moon to title: interpolating across it would turn the matching circle into a ghosted blend. When altering timings, check the original cue, the last outgoing frame, and the first incoming frame separately. The 1080p60 distribution export is not the native frame rate of every input.
+
+The private 81-layer production kit is not included. The public preview stills illustrate the result and are not a source asset pack. The code license does not grant rights to third-party footage, game art, logos, music, or fonts.
 
 ## Appendix: Act III generation prompts and reference assets
 
-This appendix cross-checks the supplied Act III prompt collection against the production archive and the assembly scripts. It documents seven sections, not every shot in Act III. Named reference images are inputs identified in the notes, not proof that each one was uploaded in the final job. Prompt wording is reproduced where already in English and translated or consolidated where the notes contain overlapping revisions. No reference pixels, audio, or local directory paths are included.
+This appendix cross-checks the supplied Act III prompt collection against the production archive and the historical editing scripts. It documents seven sections, not every shot in Act III. Named reference images are inputs identified in the notes, not proof that each one was uploaded in the final job. Prompt wording is reproduced where already in English and translated or consolidated where the notes contain overlapping revisions. No reference pixels, audio, or local directory paths are included.
 
 ### How to read the timings
 
 - **Prompt target** is the generation length or frame rate requested in the notes. **Edit window** is the span reserved on the music timeline. These are different numbers.
-- The ranges below labeled **assembly** come from the [Act III assembly script](../scripts/01_act3_assembly/render_limbus_act3_assembly.py). They describe that assembly revision, not model job timestamps. The [climax renderer](../scripts/03_climax_dive_to_moon/render_dive_to_cityblue_v16_finalsynced.py) is separate.
+- The ranges below labeled **assembly** come from the archived Act III assembly configuration. They describe that assembly revision, not model job timestamps. The [climax renderer](../scripts/03_climax_dive_to_moon/render_dive_to_cityblue_v16_finalsynced.py) is separate.
 - The source collection identifies HappyWan/image-to-video at the workflow level. It does not supply the exact model version, job IDs, seed, sampling settings, reference weights, or a complete record of actual upload slots and output resolution/frame rate per take. The 1080p60 delivery export is not a generation setting.
 
 ### 01. Dante: the Dark Forest prologue

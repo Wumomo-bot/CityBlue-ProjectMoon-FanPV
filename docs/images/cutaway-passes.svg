@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 886 265" role="img" aria-labelledby="title description">
+<title id="title">Three ways to see the same cutaway</title><desc id="description">Layout overlay, room lights on, and room lights off. Walls, corridor and camera framing are identical.</desc>
+<defs>
+  <g id="facility">
+    <rect x="7" y="22" width="246" height="108" rx="5" fill="#102036" stroke="#425778"/>
+    <path d="M15 108H245V120H15Z" fill="#344d68" stroke="#64809c"/>
+    <path d="M31 104V48H91V104ZM100 104V48H160V104ZM169 104V48H229V104Z" fill="#253a53" stroke="#6683a1"/>
+    <path d="M41 94H81M110 94H150M179 94H219" stroke="#64809c"/>
+  </g>
+  <g id="lamps">
+    <path d="M44 61H78L87 94H35ZM113 61H147L156 94H104ZM182 61H216L225 94H173Z" fill="#f9bd66" opacity=".51"/>
+    <path d="M44 61H78M113 61H147M182 61H216" stroke="#ffe6af" stroke-width="3"/>
+  </g>
+</defs>
+<rect width="886" height="265" rx="14" fill="#101925"/>
+<g font-family="system-ui, sans-serif">
+<text x="24" y="35" fill="#eaf2ff" font-weight="700" font-size="20">ONE MAP, SEPARATE PASSES</text>
+<g transform="translate(22 64)">
+  <rect width="266" height="178" rx="7" fill="#152235"/>
+  <use href="#facility" x="3" y="10"/>
+  <path d="M34 58h60v56H34zM103 58h60v56h-60zM172 58h60v56h-60zM18 118h230v12H18z" fill="none" stroke="#80dbec" stroke-dasharray="4 3"/>
+  <text x="16" y="160" fill="#a1e5ed" font-size="13">01 / ROOM &amp; CORRIDOR LAYOUT</text>
+</g>
+<g transform="translate(310 64)">
+  <rect width="266" height="178" rx="7" fill="#152235"/>
+  <use href="#facility" x="3" y="10"/><use href="#lamps" x="3" y="10"/>
+  <text x="16" y="160" fill="#ffe1a4" font-size="13">02 / ROOM LIGHTS ON</text>
+</g>
+<g transform="translate(598 64)">
+  <rect width="266" height="178" rx="7" fill="#152235"/>
+  <use href="#facility" x="3" y="10"/>
+  <text x="16" y="160" fill="#b9c9e3" font-size="13">03 / ROOM LIGHTS OFF</text>
+</g>
+</g>
+</svg>
