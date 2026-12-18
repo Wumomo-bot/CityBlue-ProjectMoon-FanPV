@@ -15,6 +15,10 @@ A non-commercial fan tribute to **Lobotomy Corporation**, **Library of Ruina**, 
 | :---: | :---: |
 | ![Climax frame check](assets/previews/climax_dive_moon_cityblue_qc.jpg) | ![End credits frame check](assets/previews/end_credits_v5_avatar_qc.jpg) |
 
+## Production Workflow
+
+Read [How City Blue was made](docs/WORKFLOW.md) for the scene-building, timing, and assembly process. For exact cue times, see the [timeline and beat map](docs/TIMELINE_AND_BEATS.md).
+
 ## Repository Layout
 
 - `docs/TIMELINE_AND_BEATS.md`: Full timeline, beat cues, and technical notes.
