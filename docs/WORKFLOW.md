@@ -22,6 +22,8 @@ The examples below explain the production decisions first. The suggested exercis
 
 **Try it with your own art.** Render the outgoing doorway, the light spilling through it, and the incoming shot as separate elements. Establish the door shape first, then let the glow obscure enough of the old scene to hide the cut. Start the next clip with the motion already underway. Watch at normal speed and pause on the first incoming frame: you should see motion in a new place, not two shots blending together.
 
+**Also in Act II:** The [group-clash breakdown](SCENE_BREAKDOWN.md#group-clash-establish-contact-re-establish) separates arrangement, contact, and recovery in an original three-panel diagram. The [full-film audit](SCENE_BREAKDOWN.md) also covers the animated dossier, mirror fragments, and end-card layout.
+
 ### Act III: Assign one job to each reference
 
 **What we did.** The forest pack separates Dante's rear and side design, the look of the forest, character sprites, and the bus design. The roadblock and rescue take a clear frame from the previous setup to establish the camera side and positions. Short generation requests leave room to trim the best motion into the actual music window. The [prompt appendix](#appendix-act-iii-generation-prompts-and-reference-assets) distinguishes planned inputs from the edit where the evidence allows.
